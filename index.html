@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Refer</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<body style="margin:0;padding:30px 18px;background:#1d1640;color:#fff;font-family:sans-serif;text-align:center">
+<div style="font-size:80px">🪙</div>
+<h2 id="hi">স্বাগতম!</h2>
+<p>বন্ধুদের আপনার রেফার লিংক পাঠান।</p>
+<p id="link" style="background:#2b2259;padding:14px;border-radius:12px;word-break:break-all"></p>
+<button id="share" style="width:100%;padding:15px;border:0;border-radius:10px;background:#ffc94a;font-size:18px">বন্ধুকে পাঠান</button>
+<script>
+var tg = Telegram.WebApp; tg.ready(); tg.expand();
+var u = tg.initDataUnsafe.user;
+var link = "https://t.me/RoyalRefer8ProBot" + (u ? "?start=" + u.id : "");
+if (u) document.getElementById("hi").textContent = "স্বাগতম, " + u.first_name + "!";
+document.getElementById("link").textContent = link;
+document.getElementById("share").onclick = function () {
+  tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(link));
+};
+                                               </script>
