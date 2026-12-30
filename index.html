@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>REFER</title>
+<title>SmartTask</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f1f8;--card:#fff;--ink:#22163a;--dim:#6d6485;--main:#5b2a9d;--hot:#ffb020;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#140e22;--card:#21182f;--ink:#f2eefb;--dim:#a89fc0;--main:#8250d0;color-scheme:dark}}
+:root{--bg:#eef8f1;--card:#fff;--ink:#12301f;--dim:#5d7867;--main:#1b9e55;--hot:#ffc414;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1912;--card:#16261c;--ink:#ecf8f0;--dim:#96b3a1;--main:#1f9d57;color-scheme:dark}}
 *{box-sizing:border-box;margin:0;font-family:"Hind Siliguri",sans-serif}
 body{background:var(--bg);color:var(--ink);padding:16px 16px calc(90px + env(safe-area-inset-bottom));max-width:480px;margin:auto}
 header{display:flex;gap:10px;align-items:center;margin-bottom:14px}
@@ -29,19 +29,26 @@ nav button.on{background:var(--main);color:#fff}
 #load,#note{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:var(--bg)}
 #note{background:#0009;padding:24px;z-index:4}
 #note div{background:var(--card);border-radius:20px;padding:20px;width:100%;display:grid;gap:10px}
+header{background:linear-gradient(135deg,var(--main),#35c473);color:#fff;margin:-16px -16px 14px;padding:16px;border-radius:0 0 26px 26px}header small{color:#e4ffee}
+.banner{background:linear-gradient(120deg,#0f7a3d,#2fbf6a);color:#fff;border-radius:20px;padding:20px;text-align:center;border:3px solid var(--hot);margin:12px 0;font-size:20px;font-weight:700}.banner b{display:block;font-size:34px;color:var(--hot)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--card);border-radius:18px;padding:14px 8px}.grid button{background:none;color:var(--ink);padding:4px 0;font-size:13px}.grid i{display:block;font-style:normal;font-size:28px}
+.box,.grid,.bal{box-shadow:0 4px 14px #0f7a3d1c}.bal{border-radius:20px}
+nav{border-radius:22px 22px 0 0;align-items:flex-end}nav button i{display:block;font-style:normal;font-size:20px}nav button.on{background:none;color:var(--main)}
+nav button[data-t=home]{margin-top:-28px}nav button[data-t=home] i{width:56px;height:56px;margin:auto;border-radius:50%;background:var(--main);border:4px solid var(--hot);display:grid;place-items:center}
+#lock{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;place-items:center;text-align:center;padding:30px}
 </style></head><body>
-<div id="load"><h2>REFER লোড হচ্ছে…</h2></div>
+<div id="load"><h2>🧩 SmartTask<br><small>লোড হচ্ছে…</small></h2></div>
 <div id="note"><div><h2>📢 নোটিশ</h2><p>আপডেট পেতে আমাদের অফিসিয়াল চ্যানেলে যুক্ত থাকুন।</p>
 <button onclick="go(CHANNEL)">চ্যানেলে জয়েন করুন</button><button onclick="note.remove()">বন্ধ করুন</button></div></div>
 
 <header><div class="av" id="av">R</div><div><h2 id="name">হ্যালো</h2><small id="user"></small></div></header>
 
 <section id="home" class="on">
-<div class="bal">মোট ব্যালেন্স<b><span id="pts">0</span> পয়েন্ট</b>রেফার করে আয় করুন</div>
-<div class="acts"><button onclick="tab('wd')">উইথড্র</button><button onclick="soon()">দৈনিক বোনাস</button><button onclick="go(SUPPORT)">সাপোর্ট</button></div>
-<div class="box">
-<div class="row">🎁 গিফট কোড<button onclick="soon()">ক্লেইম</button></div>
-<div class="row">🏆 লিডারবোর্ড<button onclick="tab('top')">দেখুন</button></div>
+<div class="bal">মোট ব্যালেন্স<b><span id="pts">0</span> পয়েন্ট</b></div>
+<div class="banner">প্রতি সফল রেফারে<b>১০ পয়েন্ট</b></div>
+<div class="grid">
+<button onclick="tab('task')"><i>📋</i>কাজ</button><button onclick="tab('ref')"><i>👥</i>ইনভাইট</button><button onclick="tab('top')"><i>🏆</i>লিডারবোর্ড</button><button onclick="tab('wd')"><i>💳</i>ওয়ালেট</button>
+<button onclick="soon()"><i>🎁</i>গিফট কোড</button><button onclick="go(CHANNEL)"><i>📢</i>চ্যানেল</button><button onclick="go(SUPPORT)"><i>🎧</i>সাপোর্ট</button><button onclick="tab('me')"><i>👤</i>প্রোফাইল</button>
 </div></section>
 
 <section id="task"><h2>টাস্ক</h2><div class="box" id="tasks"></div></section>
@@ -78,8 +85,10 @@ function soon(){say("অ্যাপে এটা এখনো চালু হ�
 function copy(){navigator.clipboard.writeText(link).then(()=>say("কপি হয়েছে"),()=>say("লিংক চেপে ধরে কপি করুন"))}
 function share(){go("https://t.me/share/url?url="+encodeURIComponent(link))}
 for(const [n,l] of TASKS){const r=document.createElement("div"),b=document.createElement("button");r.className="row";r.textContent=n;b.textContent="জয়েন";b.onclick=()=>go(l);r.append(b);$("tasks").append(r)}
-const T=[["home","হোম"],["task","টাস্ক"],["ref","রেফার"],["wd","উইথড্র"],["me","প্রোফাইল"]];
-for(const [id,n] of T){const b=document.createElement("button");b.textContent=n;b.dataset.t=id;b.onclick=()=>tab(id);nav.append(b)}
+const T=[["task","কাজ","📋"],["ref","রেফার","👥"],["home","হোম","🏠"],["wd","ওয়ালেট","💳"],["me","প্রোফাইল","👤"]];
+for(const [id,n,e] of T){const b=document.createElement("button"),i=document.createElement("i");i.textContent=e;b.append(i,n);b.dataset.t=id;b.onclick=()=>tab(id);nav.append(b)}
 function tab(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));[...nav.children].forEach(b=>b.classList.toggle("on",b.dataset.t===id));scrollTo(0,0)}
+// Basic device lock: the first account opened on this device owns it
+try{if(u.id){const k="st_owner",o=localStorage.getItem(k);if(!o)localStorage.setItem(k,u.id);else if(o!==String(u.id))document.body.insertAdjacentHTML("beforeend",'<div id="lock"><h2>🔒 ডিভাইস লক<br><small>এই ডিভাইসে আগে থেকেই অন্য একটি অ্যাকাউন্ট ব্যবহার হয়েছে।</small></h2></div>')}}catch(e){}
 tab("home");setTimeout(()=>$("load").remove(),800);
 </script></body></html>
