@@ -44,8 +44,8 @@ nav button[data-t=home]{margin-top:-28px}nav button[data-t=home] i{width:56px;he
 <header><div class="av" id="av">R</div><div><h2 id="name">হ্যালো</h2><small id="user"></small></div></header>
 
 <section id="home" class="on">
-<div class="bal">মোট ব্যালেন্স<b><span id="pts">0</span> পয়েন্ট</b></div>
-<div class="banner">প্রতি সফল রেফারে<b>১০ পয়েন্ট</b></div>
+<div class="bal">মোট ব্যালেন্স<b>৳<span id="pts">0</span></b></div>
+<div class="banner">প্রতি সফল রেফারে<b>৳<span class="rb">2</span></b></div>
 <div class="grid">
 <button onclick="tab('task')"><i>📋</i>কাজ</button><button onclick="tab('ref')"><i>👥</i>ইনভাইট</button><button onclick="tab('top')"><i>🏆</i>লিডারবোর্ড</button><button onclick="tab('wd')"><i>💳</i>ওয়ালেট</button>
 <button onclick="soon()"><i>🎁</i>গিফট কোড</button><button onclick="go(CHANNEL)"><i>📢</i>চ্যানেল</button><button onclick="go(SUPPORT)"><i>🎧</i>সাপোর্ট</button><button onclick="tab('me')"><i>👤</i>প্রোফাইল</button>
@@ -54,11 +54,11 @@ nav button[data-t=home]{margin-top:-28px}nav button[data-t=home] i{width:56px;he
 <section id="task"><h2>টাস্ক</h2><div class="box" id="tasks"></div></section>
 
 <section id="ref"><h2>রেফার করুন</h2>
-<div class="bal">প্রতি সফল রেফারে<b>১০ পয়েন্ট</b></div>
+<div class="bal">প্রতি সফল রেফারে<b>৳<span class="rb">2</span></b></div>
 <div class="box"><div class="row" style="word-break:break-all" id="link"></div></div>
 <button onclick="copy()">লিংক কপি</button> <button onclick="share()">শেয়ার করুন</button></section>
 
-<section id="wd"><h2>উইথড্র</h2><div class="box"><div class="row">উইথড্র এখনো চালু হয়নি। পয়েন্ট এখন টাকা নয়।</div></div></section>
+<section id="wd"><h2>উইথড্র</h2><div class="box"><div class="row">উইথড্র এখনো চালু হয়নি।</div></div></section>
 
 <section id="top"><h2>লিডারবোর্ড</h2><div class="box"><div class="row">এখনো কোনো তথ্য নেই</div></div></section>
 
@@ -78,7 +78,7 @@ $("name").textContent="হ্যালো, "+u.first_name;
 $("user").textContent=u.username?"@"+u.username:"";
 $("av").textContent=u.first_name[0];
 $("uid").textContent=u.id;
-const q=new URLSearchParams(location.search);$("pts").textContent=Number(q.get("p"))||0;$("refs").textContent=Number(q.get("r"))||0;$("link").textContent=link;
+const q=new URLSearchParams(location.search);$("pts").textContent=Number(q.get("p"))||0;$("refs").textContent=Number(q.get("r"))||0;$("link").textContent=link;document.querySelectorAll(".rb").forEach(e=>e.textContent=Number(q.get("b")??2));
 function go(l){if(tg&&tg.initData)tg.openTelegramLink(l);else window.open(l)}
 function say(m){if(tg&&tg.isVersionAtLeast("6.2"))tg.showAlert(m);else alert(m)}
 function soon(){say("অ্যাপে এটা এখনো চালু হয়নি")}
