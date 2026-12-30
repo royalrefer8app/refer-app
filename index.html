@@ -36,6 +36,18 @@ header{background:linear-gradient(135deg,var(--main),#35c473);color:#fff;margin:
 nav{border-radius:22px 22px 0 0;align-items:flex-end}nav button i{display:block;font-style:normal;font-size:20px}nav button.on{background:none;color:var(--main)}
 nav button[data-t=home]{margin-top:-28px}nav button[data-t=home] i{width:56px;height:56px;margin:auto;border-radius:50%;background:var(--main);border:4px solid var(--hot);display:grid;place-items:center}
 #lock{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;place-items:center;text-align:center;padding:30px}
+header{position:sticky;top:0;z-index:2}
+.sec{font-size:17px;margin:14px 0 8px}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.pay div{background:var(--card);border:2px solid #8883;border-radius:16px;padding:22px 0;text-align:center;font-size:22px;font-weight:700}
+#tasks .row{padding:16px 0}#tasks button{border-radius:999px;white-space:nowrap}
+.wide{width:100%;margin:6px 0;background:#2596d8}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats div{background:var(--card);border-radius:14px;padding:14px;text-align:center}.stats b{display:block;font-size:22px;color:var(--main)}
+#tasks{background:none;box-shadow:none;padding:0}
+#tasks .row{background:var(--card);border-radius:16px;padding:16px;margin:10px 0;border:0;box-shadow:0 4px 14px #0f7a3d1c}
+.banner{animation:glow 2s ease-in-out infinite alternate}@keyframes glow{to{box-shadow:0 0 18px var(--hot)}}
+@media(prefers-reduced-motion:reduce){.banner{animation:none}}
 </style></head><body>
 <div id="load"><h2>🧩 SmartTask<br><small>লোড হচ্ছে…</small></h2></div>
 <div id="note"><div><h2>📢 নোটিশ</h2><p>আপডেট পেতে আমাদের অফিসিয়াল চ্যানেলে যুক্ত থাকুন।</p>
@@ -45,10 +57,13 @@ nav button[data-t=home]{margin-top:-28px}nav button[data-t=home] i{width:56px;he
 
 <section id="home" class="on">
 <div class="bal">মোট ব্যালেন্স<b>৳<span id="pts">0</span></b></div>
-<div class="banner">প্রতি সফল রেফারে<b>৳<span class="rb">2</span></b></div>
+<div class="banner">💰 ফ্রিতে ঘরে বসে<b>ইনকাম করুন</b>প্রতি সফল রেফারে ৳<span class="rb">2</span><br>💸 🏠 💸</div>
+<div class="sec">👑 আর্নিং সার্ভিসেস</div>
 <div class="grid">
+<button onclick="soon()"><i>🧮</i>ম্যাথ কুইজ</button><button onclick="go(CHANNEL)"><i>✈️</i>টেলিগ্রাম</button><button onclick="soon()"><i>🎡</i>লাকি স্পিন</button><button onclick="soon()"><i>▶️</i>ভিডিও</button>
+<button onclick="soon()"><i>🌐</i>ওয়েব সার্ফ</button><button onclick="soon()"><i>🎫</i>স্ক্র্যাচ</button>
 <button onclick="tab('task')"><i>📋</i>কাজ</button><button onclick="tab('ref')"><i>👥</i>ইনভাইট</button><button onclick="tab('top')"><i>🏆</i>লিডারবোর্ড</button><button onclick="tab('wd')"><i>💳</i>ওয়ালেট</button>
-<button onclick="soon()"><i>🎁</i>গিফট কোড</button><button onclick="go(CHANNEL)"><i>📢</i>চ্যানেল</button><button onclick="go(SUPPORT)"><i>🎧</i>সাপোর্ট</button><button onclick="tab('me')"><i>👤</i>প্রোফাইল</button>
+<button onclick="soon()"><i>🎁</i>গিফট কোড</button><button onclick="go(SUPPORT)"><i>🎧</i>সাপোর্ট</button><button onclick="tab('me')"><i>👤</i>প্রোফাইল</button>
 </div></section>
 
 <section id="task"><h2>টাস্ক</h2><div class="box" id="tasks"></div></section>
@@ -56,13 +71,13 @@ nav button[data-t=home]{margin-top:-28px}nav button[data-t=home] i{width:56px;he
 <section id="ref"><h2>রেফার করুন</h2>
 <div class="bal">প্রতি সফল রেফারে<b>৳<span class="rb">2</span></b></div>
 <div class="box"><div class="row" style="word-break:break-all" id="link"></div></div>
-<button onclick="copy()">লিংক কপি</button> <button onclick="share()">শেয়ার করুন</button></section>
+<button class="wide" onclick="share()">✈️ টেলিগ্রামে বন্ধুদের শেয়ার করুন</button><button class="wide" onclick="copy()">🔗 লিংক কপি করুন</button></section>
 
-<section id="wd"><h2>উইথড্র</h2><div class="box"><div class="row">উইথড্র এখনো চালু হয়নি।</div></div></section>
+<section id="wd"><h2>উইথড্র</h2><div class="sec">পেমেন্ট মেথড</div><div class="pay"><div style="color:#d6246e">বিকাশ</div><div style="color:#e8611a">নগদ</div></div><div class="box"><div class="row">উইথড্র এখনো চালু হয়নি।</div></div></section>
 
 <section id="top"><h2>লিডারবোর্ড</h2><div class="box"><div class="row">এখনো কোনো তথ্য নেই</div></div></section>
 
-<section id="me"><h2>প্রোফাইল</h2><div class="box">
+<section id="me"><h2>প্রোফাইল</h2><div class="stats"><div><b>৳<span id="pts2">0</span></b>ব্যালেন্স</div><div><b id="refs2">0</b>সফল রেফার</div></div><div class="box">
 <div class="row">আইডি<b id="uid"></b></div><div class="row">মোট রেফার<b id="refs">0</b></div></div></section>
 
 <nav id="nav"></nav>
@@ -70,6 +85,8 @@ nav button[data-t=home]{margin-top:-28px}nav button[data-t=home] i{width:56px;he
 // এখানে নিজের তথ্য বদলান
 const BOT="RoyalRefer8ProBot", CHANNEL="https://t.me/Zero_ToEarn", SUPPORT="https://t.me/Anayet001";
 const TASKS=[["অফিসিয়াল চ্যানেল",CHANNEL]];
+// নিচের দুই ঘরে আপনার ফেসবুক পেজ ও ইউটিউব চ্যানেলের লিংক বসান
+const FB="", YT="";
 const $=i=>document.getElementById(i), tg=window.Telegram&&Telegram.WebApp;
 const u=(tg&&tg.initDataUnsafe.user)||{id:0,first_name:"বন্ধু"};
 if(tg){tg.ready();tg.expand()}
@@ -79,12 +96,24 @@ $("user").textContent=u.username?"@"+u.username:"";
 $("av").textContent=u.first_name[0];
 $("uid").textContent=u.id;
 const q=new URLSearchParams(location.search);$("pts").textContent=Number(q.get("p"))||0;$("refs").textContent=Number(q.get("r"))||0;$("link").textContent=link;document.querySelectorAll(".rb").forEach(e=>e.textContent=Number(q.get("b")??2));
+$("pts2").textContent=$("pts").textContent;$("refs2").textContent=$("refs").textContent;
 function go(l){if(tg&&tg.initData)tg.openTelegramLink(l);else window.open(l)}
 function say(m){if(tg&&tg.isVersionAtLeast("6.2"))tg.showAlert(m);else alert(m)}
 function soon(){say("অ্যাপে এটা এখনো চালু হয়নি")}
 function copy(){navigator.clipboard.writeText(link).then(()=>say("কপি হয়েছে"),()=>say("লিংক চেপে ধরে কপি করুন"))}
 function share(){go("https://t.me/share/url?url="+encodeURIComponent(link))}
 for(const [n,l] of TASKS){const r=document.createElement("div"),b=document.createElement("button");r.className="row";r.textContent=n;b.textContent="জয়েন";b.onclick=()=>go(l);r.append(b);$("tasks").append(r)}
+const done=(new URLSearchParams(location.search).get("d")||"").split(",");
+for(const [id,n,l] of [["fb","ফেসবুক পেজ ফলো",FB],["yt","ইউটিউব সাবস্ক্রাইব",YT]]){
+const r=document.createElement("div"),t=document.createElement("div"),b=document.createElement("button");
+r.className="row";t.textContent=n;t.insertAdjacentHTML("beforeend","<small>৳0.20 (২০ পয়সা)</small>");
+let opened=0;
+b.textContent=done.includes(id)?"সম্পন্ন ✓":l?(id==="fb"?"ফলো":"সাবস্ক্রাইব"):"শিগগিরই";
+b.disabled=done.includes(id)||!l;if(b.disabled)b.style.opacity=.55;
+b.onclick=()=>{if(!opened){opened=Date.now();if(tg&&tg.initData)tg.openLink(l);else window.open(l);b.textContent="টাকা নিন"}
+else if(Date.now()-opened<10000)say("আগে কাজটি করুন, ১০ সেকেন্ড পর চাপুন");
+else{go("https://t.me/"+BOT+"?start=task_"+id);if(tg)tg.close()}};
+r.append(t,b);$("tasks").append(r)}
 const T=[["task","কাজ","📋"],["ref","রেফার","👥"],["home","হোম","🏠"],["wd","ওয়ালেট","💳"],["me","প্রোফাইল","👤"]];
 for(const [id,n,e] of T){const b=document.createElement("button"),i=document.createElement("i");i.textContent=e;b.append(i,n);b.dataset.t=id;b.onclick=()=>tab(id);nav.append(b)}
 function tab(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));[...nav.children].forEach(b=>b.classList.toggle("on",b.dataset.t===id));scrollTo(0,0)}
